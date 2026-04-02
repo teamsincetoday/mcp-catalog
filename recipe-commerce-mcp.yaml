@@ -1,0 +1,61 @@
+name: Recipe Commerce MCP
+shortDescription: Extract affiliate-ready products and ingredients from recipes
+description: |
+  A Model Context Protocol (MCP) server for extracting commerce entities from recipe content. Identifies ingredient mentions, specialty items, brand-specific products, and affiliate opportunities from recipes, cookbooks, and culinary content.
+
+  ## Features
+
+  - **Ingredient Extraction**: Automatically identify ingredients and specialty items in recipes
+  - **Brand Recognition**: Detect specific brand product mentions and substitutions
+  - **Sourcing Intelligence**: Link ingredients to commerce platforms and specialty suppliers
+  - **Affiliate Ready**: Structured output for recipe monetization and ingredient commerce workflows
+  - **Recipe Variations**: Handle ingredient substitutions and alternatives
+  - **Sustainability Data**: Tag organic, local, and specialty ingredient sources
+  - **Production Grade**: 643 unit tests, F1=100%, 0 security vulnerabilities
+
+  ## What you'll need to connect
+
+  **Authentication:**
+  - **API Key** (optional): For paid tier access. Free tier allows 200 calls/day with no authentication.
+  - **Endpoint**: https://recipe-commerce-mcp.sincetoday.workers.dev/mcp
+
+  **Optional Configuration:**
+  - **Ingredient Database**: Connect to specialty ingredient suppliers
+  - **Category Filters**: Focus on specific ingredient types
+  - **Sourcing Preferences**: Prioritize local, organic, or premium sources
+
+  ## Basic Usage
+
+  ### Input
+  - Recipe text (raw or markdown formatted)
+  - Ingredient list
+  - Recipe metadata (cuisine, difficulty, servings)
+
+  ### Output
+  - Extracted products: `[{ingredient, brand, category, confidence, substitute_options, sourcing_recommendation}]`
+  - Commerce opportunities: ingredient affiliate links, specialty item recommendations
+  - Monetization recommendations: commission potential per ingredient
+
+  ### Common Workflows
+  1. **Recipe Monetization**: Add ingredient affiliate links to recipe content
+  2. **Ingredient Commerce**: Build shopping lists with affiliate tracking
+  3. **Kitchen Gear**: Identify cookware and specialty equipment mentions
+  4. **Subscription Services**: Connect to ingredient delivery services
+
+  ### Example Prompts
+  - "Extract all ingredients and their sources from this recipe"
+  - "What specialty items are mentioned in this recipe?"
+  - "Find affiliate links for ingredients in my cookbook"
+  - "Suggest ingredient substitutes with affiliate recommendations"
+
+metadata:
+  categories: Commerce,Affiliate Marketing,Content Intelligence,Food & Cooking
+icon: https://raw.githubusercontent.com/teamsincetoday/recipe-commerce-mcp/master/assets/logo.png
+authentication:
+  type: api_key_optional
+  description: Free tier 200 calls/day. API key enables paid tier with no rate limits. x402 micropayments supported.
+deployment:
+  type: http
+  endpoint: https://recipe-commerce-mcp.sincetoday.workers.dev/mcp
+  status: production
+  uptime_sla: 99.9%

@@ -1,0 +1,61 @@
+name: Newsletter Commerce MCP
+shortDescription: Extract affiliate-ready products from newsletter issues and archives
+description: |
+  A Model Context Protocol (MCP) server for extracting commerce entities from newsletter content. Identifies product mentions, sponsor integrations, brand references, and monetization opportunities from newsletters, email archives, and digital publications.
+
+  ## Features
+
+  - **Newsletter Content Analysis**: Extract products, sponsors, and brand mentions from newsletter text
+  - **Archive Processing**: Bulk process newsletter issues and identify product trends over time
+  - **Sponsorship Detection**: Identify sponsored products and native advertising mentions
+  - **Affiliate Ready**: Structured output for email marketing and monetization workflows
+  - **Volume Processing**: Handle high-volume newsletter archives efficiently
+  - **Trend Analysis**: Track which products gain momentum across issues
+  - **Production Grade**: 643 unit tests, F1=100%, 0 security vulnerabilities
+
+  ## What you'll need to connect
+
+  **Authentication:**
+  - **API Key** (optional): For paid tier access. Free tier allows 200 calls/day with no authentication.
+  - **Endpoint**: https://newsletter-commerce-mcp.sincetoday.workers.dev/mcp
+
+  **Optional Configuration:**
+  - **Bulk Processing**: Enable batch processing for large archives
+  - **Category Filters**: Restrict extraction to specific product categories
+  - **Confidence Threshold**: Set minimum confidence score for product mentions
+
+  ## Basic Usage
+
+  ### Input
+  - Newsletter body text (raw or HTML)
+  - Email subject line
+  - Issue metadata (sender, date, topic)
+
+  ### Output
+  - Extracted products: `[{name, brand, category, confidence, section, mentions}]`
+  - Sponsor data: detected sponsorships and native ads
+  - Monetization recommendations: commission estimates per product
+
+  ### Common Workflows
+  1. **Monetization**: Extract products from back issues to identify sponsor opportunities
+  2. **Research**: Track product mentions across newsletter archives
+  3. **Affiliate Setup**: Build product catalogs from newsletter content
+  4. **Inventory**: Identify trending products mentioned across multiple newsletters
+
+  ### Example Prompts
+  - "What products were featured in last week's newsletter?"
+  - "Show me all sponsor mentions from my Q1 archives"
+  - "Extract products mentioned with high confidence from March issues"
+  - "Find products that appeared in multiple newsletters"
+
+metadata:
+  categories: Commerce,Affiliate Marketing,Content Intelligence
+icon: https://raw.githubusercontent.com/teamsincetoday/newsletter-commerce-mcp/master/assets/logo.png
+authentication:
+  type: api_key_optional
+  description: Free tier 200 calls/day. API key enables paid tier with no rate limits. x402 micropayments supported.
+deployment:
+  type: http
+  endpoint: https://newsletter-commerce-mcp.sincetoday.workers.dev/mcp
+  status: production
+  uptime_sla: 99.9%
